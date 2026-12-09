@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.PengumumanMhsController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Pengumuman Seleksi" styleClass="page-title"/>
+                    <Label text="Hasil seleksi dan informasi terbaru dari panitia PMB." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox fx:id="boxHasil"/>
+                <Label text="Pengumuman Panitia" styleClass="section-title"/>
+                <VBox fx:id="boxPengumuman" spacing="12"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

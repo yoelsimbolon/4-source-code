@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.LaporanController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Laporan PMB" styleClass="page-title"/>
+                    <Label text="Rekapitulasi data pendaftaran mahasiswa baru." styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT"><Label fx:id="lblWaktu" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Button text="Export CSV" onAction="#exportCsv" styleClass="btn-primary"/></HBox>
+                <HBox fx:id="statBox" spacing="16"/>
+                <HBox spacing="16">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="Per Status" styleClass="section-title"/><PieChart fx:id="pieStatus" prefHeight="250" legendVisible="false"/></VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="Per Jalur Masuk" styleClass="section-title"/><PieChart fx:id="pieJalur" prefHeight="250" legendVisible="false"/></VBox>
+                </HBox>
+                <VBox styleClass="card">
+                    <Label text="Per Program Studi (Pilihan 1)" styleClass="section-title"/>
+                    <BarChart fx:id="barProdi" prefHeight="260" legendVisible="false" animated="false">
+                        <xAxis><CategoryAxis/></xAxis>
+                        <yAxis><NumberAxis minorTickVisible="false" tickUnit="1"/></yAxis>
+                    </BarChart>
+                </VBox>
+                <VBox styleClass="card">
+                    <Label text="Rekap Pendaftar" styleClass="section-title"/>
+                    <TableView fx:id="tbl" prefHeight="320"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

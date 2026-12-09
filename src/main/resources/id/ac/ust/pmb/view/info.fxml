@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.InfoController">
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT">
+            <Button text="← Kembali" onAction="#kembali" styleClass="btn-link"/>
+            <Label text="Informasi PMB" styleClass="brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Daftar Sekarang" onAction="#keRegister" styleClass="btn-primary"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Informasi Penerimaan Mahasiswa Baru" styleClass="page-title"/>
+                    <Label text="Persyaratan, jadwal, jalur masuk, dan daftar program studi." styleClass="page-subtitle"/>
+                </VBox>
+                <HBox spacing="16">
+                    <VBox fx:id="boxPersyaratan" styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Dokumen Persyaratan" styleClass="section-title"/>
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Jadwal Gelombang 1" styleClass="section-title"/>
+                        <GridPane hgap="24" vgap="8">
+                            <Label text="Pendaftaran online" GridPane.rowIndex="0"/><Label text="1 Jan – 31 Mar" styleClass="bold" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Verifikasi dokumen" GridPane.rowIndex="1"/><Label text="1 Jan – 5 Apr" styleClass="bold" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Tes tertulis / wawancara" GridPane.rowIndex="2"/><Label text="12 April" styleClass="bold" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <Label text="Pengumuman hasil" GridPane.rowIndex="3"/><Label text="20 April" styleClass="bold" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label text="Daftar ulang" GridPane.rowIndex="4"/><Label text="21 – 30 April" styleClass="bold" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+                </HBox>
+                <VBox fx:id="boxJalur" styleClass="card">
+                    <Label text="Jalur Masuk &amp; Bobot Penilaian" styleClass="section-title"/>
+                </VBox>
+                <VBox styleClass="card">
+                    <Label text="Program Studi" styleClass="section-title"/>
+                    <TableView fx:id="tblProdi" prefHeight="380"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

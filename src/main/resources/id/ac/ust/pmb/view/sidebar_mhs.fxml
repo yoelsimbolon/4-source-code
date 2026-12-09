@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<VBox fx:id="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.SidebarController" styleClass="sidebar">
+    <Label text="PMB UNIKA" styleClass="sidebar-logo"/>
+    <Label text="Universitas Katolik Santo Thomas" styleClass="sidebar-sub"/>
+    <Label text="MENU PENDAFTARAN" styleClass="sidebar-section"/>
+    <Button text="Dashboard" userData="mhs_dashboard" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Formulir Pendaftaran" userData="mhs_formulir" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Pilihan Program Studi" userData="mhs_prodi" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Upload Dokumen" userData="mhs_upload" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Status Pendaftaran" userData="mhs_status" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Pengumuman Seleksi" userData="mhs_pengumuman" onAction="#navigasi" styleClass="nav-btn"/>
+    <Region VBox.vgrow="ALWAYS"/>
+    <VBox styleClass="sidebar-user">
+        <Label fx:id="lblNama" styleClass="sidebar-user-name"/>
+        <Label fx:id="lblRole" styleClass="sidebar-user-role"/>
+    </VBox>
+    <Button text="Keluar" onAction="#logout" styleClass="nav-btn"/>
+</VBox>

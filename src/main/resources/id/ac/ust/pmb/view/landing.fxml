@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.LandingController">
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT">
+            <Label text="PMB UNIKA SANTO THOMAS" styleClass="brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Informasi PMB" onAction="#keInfo" styleClass="btn-link"/>
+            <Button text="Masuk" onAction="#keLogin" styleClass="btn-secondary"/>
+            <Button text="Daftar" onAction="#keRegister" styleClass="btn-primary"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox>
+                <VBox styleClass="hero">
+                    <HBox><Label text="PMB 2026/2027 • GELOMBANG 1 DIBUKA" styleClass="hero-badge"/></HBox>
+                    <Label text="Wujudkan Masa Depanmu di&#10;Universitas Katolik Santo Thomas" styleClass="hero-title" wrapText="true"/>
+                    <Label text="Daftar secara online, pantau status verifikasi, dan lihat hasil seleksi dalam satu aplikasi." styleClass="hero-text" wrapText="true"/>
+                    <HBox spacing="12">
+                        <Button text="Daftar Sekarang" onAction="#keRegister" styleClass="btn-accent"/>
+                        <Button text="Lihat Informasi PMB" onAction="#keInfo" styleClass="btn-secondary"/>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="content">
+                    <HBox fx:id="statBox" spacing="16"/>
+                    <Label text="Alur Pendaftaran" styleClass="section-title"/>
+                    <HBox spacing="16">
+                        <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="1. Buat Akun" styleClass="bold"/><Label text="Registrasi dengan email aktif." wrapText="true" styleClass="muted"/></VBox>
+                        <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="2. Isi Formulir" styleClass="bold"/><Label text="Lengkapi biodata dan pilih program studi." wrapText="true" styleClass="muted"/></VBox>
+                        <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="3. Unggah Dokumen" styleClass="bold"/><Label text="Unggah berkas lalu ajukan pendaftaran." wrapText="true" styleClass="muted"/></VBox>
+                        <VBox styleClass="card" HBox.hgrow="ALWAYS"><Label text="4. Lihat Hasil" styleClass="bold"/><Label text="Pantau status dan pengumuman seleksi." wrapText="true" styleClass="muted"/></VBox>
+                    </HBox>
+                    <Label text="Pengumuman Terbaru" styleClass="section-title"/>
+                    <VBox fx:id="boxPengumuman" spacing="12"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

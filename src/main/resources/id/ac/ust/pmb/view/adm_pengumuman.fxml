@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.KelolaPengumumanController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Kelola Pengumuman" styleClass="page-title"/>
+                    <Label text="Tambah, ubah, dan hapus pengumuman PMB." styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Pengumuman" styleClass="section-title"/>
+                        <TableView fx:id="tbl" prefHeight="520"/>
+                    </VBox>
+                    <VBox styleClass="card" prefWidth="420">
+                        <Label fx:id="lblMode" styleClass="section-title"/>
+                        <Label text="Judul" styleClass="form-label"/><TextField fx:id="txtJudul"/>
+                        <Label text="Kategori" styleClass="form-label"/><ComboBox fx:id="cbKategori" maxWidth="Infinity"/>
+                        <Label text="Isi Pengumuman" styleClass="form-label"/><TextArea fx:id="txtIsi" prefRowCount="8" wrapText="true"/>
+                        <CheckBox fx:id="chkAktif" text="Tampilkan ke calon mahasiswa"/>
+                        <HBox spacing="10">
+                            <Button text="Baru" onAction="#baru" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Hapus" onAction="#hapus" styleClass="btn-danger"/>
+                            <Button text="Simpan" onAction="#simpan" styleClass="btn-primary"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

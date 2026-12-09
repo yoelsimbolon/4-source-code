@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run PMB (Launcher)",
+      "request": "launch",
+      "mainClass": "id.ac.ust.pmb.Launcher",
+      "projectName": "pmb-unika"
+    }
+  ]
+}

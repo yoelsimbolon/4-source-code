@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.FormulirController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Formulir Pendaftaran" styleClass="page-title"/>
+                    <Label text="Lengkapi biodata sesuai dokumen resmi. Tanda * wajib diisi." styleClass="page-subtitle"/>
+                </VBox>
+
+                <Label fx:id="lblInfo" text="Pendaftaran sedang diproses panitia, biodata tidak dapat diubah." styleClass="alert-box" maxWidth="Infinity"/>
+                <VBox styleClass="card">
+                    <Label text="Data Diri &amp; Pendidikan" styleClass="section-title"/>
+                    <GridPane fx:id="form" hgap="20" vgap="14">
+                        <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Nama Lengkap *" styleClass="form-label"/><TextField fx:id="txtNama"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="NIK (16 digit) *" styleClass="form-label"/><TextField fx:id="txtNik"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Tempat Lahir *" styleClass="form-label"/><TextField fx:id="txtTempat"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Tanggal Lahir *" styleClass="form-label"/><DatePicker fx:id="dpTanggal" maxWidth="Infinity"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2"><Label text="Jenis Kelamin *" styleClass="form-label"/><ComboBox fx:id="cbJk" maxWidth="Infinity" promptText="Pilih"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2"><Label text="Agama" styleClass="form-label"/><ComboBox fx:id="cbAgama" maxWidth="Infinity" promptText="Pilih"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2"><Label text="Alamat Lengkap *" styleClass="form-label"/><TextArea fx:id="txtAlamat" prefRowCount="2" wrapText="true"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="4"><Label text="Kota/Kabupaten" styleClass="form-label"/><TextField fx:id="txtKota"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="4"><Label text="No. HP *" styleClass="form-label"/><TextField fx:id="txtHp" promptText="08xxxxxxxxxx"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="5"><Label text="Asal Sekolah *" styleClass="form-label"/><TextField fx:id="txtSekolah"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="5"><Label text="Jurusan Sekolah" styleClass="form-label"/><ComboBox fx:id="cbJurusan" maxWidth="Infinity" promptText="Pilih"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="6"><Label text="Tahun Lulus *" styleClass="form-label"/><TextField fx:id="txtTahun" promptText="2026"/></VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="6"><Label text="Nama Orang Tua/Wali" styleClass="form-label"/><TextField fx:id="txtOrtu"/></VBox>
+                    </GridPane>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Batal" onAction="#batal" styleClass="btn-secondary"/>
+                        <Button fx:id="btnSimpan" text="Simpan &amp; Lanjut" onAction="#simpan" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

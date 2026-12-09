@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.DetailPendaftarController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Detail Pendaftar" styleClass="page-title"/>
+                    <Label text="Informasi lengkap calon mahasiswa." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Button text="← Kembali" onAction="#kembali" styleClass="btn-link"/>
+                        <Label fx:id="lblNama" styleClass="section-title"/>
+                        <HBox fx:id="statusHolder"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Verifikasi Dokumen" onAction="#keVerifikasi" styleClass="btn-accent"/>
+                        <Button text="Kelola Seleksi" onAction="#keSeleksi" styleClass="btn-primary"/>
+                    </HBox>
+                    <Label fx:id="lblNo" styleClass="muted"/>
+                </VBox>
+                <HBox spacing="16">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Biodata" styleClass="section-title"/>
+                        <GridPane fx:id="gridBiodata" hgap="20" vgap="8"/>
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Data Pendaftaran" styleClass="section-title"/>
+                        <GridPane fx:id="gridPendaftaran" hgap="20" vgap="8"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Ubah status:" styleClass="form-label"/>
+                            <ComboBox fx:id="cbStatus" prefWidth="200"/>
+                            <Button text="Simpan" onAction="#ubahStatus" styleClass="btn-secondary"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+                <VBox styleClass="card">
+                    <Label text="Dokumen Persyaratan" styleClass="section-title"/>
+                    <TableView fx:id="tblDokumen" prefHeight="230"/>
+                </VBox>
+                <VBox styleClass="card">
+                    <Label text="Hasil Seleksi" styleClass="section-title"/>
+                    <VBox fx:id="boxSeleksi"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

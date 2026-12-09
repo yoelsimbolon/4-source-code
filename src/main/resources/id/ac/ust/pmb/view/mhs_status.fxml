@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.StatusController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Status Pendaftaran" styleClass="page-title"/>
+                    <Label text="Pantau proses verifikasi dan seleksi Anda." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <HBox fx:id="stepper" spacing="8" alignment="CENTER"/>
+                </VBox>
+                <VBox styleClass="card">
+                    <HBox spacing="12" alignment="CENTER_LEFT"><Label text="Status saat ini:" styleClass="section-title"/><HBox fx:id="statusHolder"/></HBox>
+                    <GridPane hgap="24" vgap="8">
+                        <Label text="No. Pendaftaran" styleClass="muted"/><Label fx:id="lblNo" styleClass="bold" GridPane.columnIndex="1"/>
+                        <Label text="Tanggal Diajukan" styleClass="muted" GridPane.rowIndex="1"/><Label fx:id="lblTanggal" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Program Studi" styleClass="muted" GridPane.rowIndex="2"/><Label fx:id="lblProdi" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label text="Jalur Masuk" styleClass="muted" GridPane.rowIndex="3"/><Label fx:id="lblJalur" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </GridPane>
+                    <VBox fx:id="boxCatatan"/>
+                </VBox>
+                <VBox styleClass="card">
+                    <Label text="Status Verifikasi Dokumen" styleClass="section-title"/>
+                    <TableView fx:id="tblDokumen" prefHeight="260"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

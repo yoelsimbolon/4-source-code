@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.ProdiController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Pilihan Program Studi" styleClass="page-title"/>
+                    <Label text="Pilih maksimal dua program studi dan jalur masuk." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS"><Label text="Pilihan 1 *" styleClass="form-label"/><ComboBox fx:id="cbPilihan1" maxWidth="Infinity" promptText="Pilih program studi"/></VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS"><Label text="Pilihan 2 (opsional)" styleClass="form-label"/>
+                            <HBox spacing="6"><ComboBox fx:id="cbPilihan2" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="Pilih program studi"/><Button text="×" onAction="#kosongkanPilihan2" styleClass="btn-secondary"/></HBox></VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS"><Label text="Jalur Masuk *" styleClass="form-label"/><ComboBox fx:id="cbJalur" maxWidth="Infinity"/></VBox>
+                    </HBox>
+                    <Label fx:id="lblKriteria" styleClass="muted"/>
+                    <HBox alignment="CENTER_RIGHT"><Button fx:id="btnSimpan" text="Simpan Pilihan" onAction="#simpan" styleClass="btn-primary"/></HBox>
+                </VBox>
+                <VBox styleClass="card">
+                    <Label text="Daftar Program Studi (klik dua kali untuk memilih sebagai Pilihan 1)" styleClass="section-title"/>
+                    <TableView fx:id="tblProdi" prefHeight="360"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

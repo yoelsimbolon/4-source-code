@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<VBox fx:id="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.SidebarController" styleClass="sidebar">
+    <Label text="PMB UNIKA" styleClass="sidebar-logo"/>
+    <Label text="Panel Panitia PMB" styleClass="sidebar-sub"/>
+    <Label text="MENU ADMIN" styleClass="sidebar-section"/>
+    <Button text="Dashboard" userData="adm_dashboard" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Data Pendaftar" userData="adm_pendaftar" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Verifikasi Dokumen" userData="adm_verifikasi" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Pengelolaan Seleksi" userData="adm_seleksi" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Kelola Pengumuman" userData="adm_pengumuman" onAction="#navigasi" styleClass="nav-btn"/>
+    <Button text="Laporan PMB" userData="adm_laporan" onAction="#navigasi" styleClass="nav-btn"/>
+    <Region VBox.vgrow="ALWAYS"/>
+    <VBox styleClass="sidebar-user">
+        <Label fx:id="lblNama" styleClass="sidebar-user-name"/>
+        <Label fx:id="lblRole" styleClass="sidebar-user-role" wrapText="true"/>
+    </VBox>
+    <Button text="Keluar" onAction="#logout" styleClass="nav-btn"/>
+</VBox>

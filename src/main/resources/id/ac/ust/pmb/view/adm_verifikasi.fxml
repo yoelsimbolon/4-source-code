@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.VerifikasiController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Verifikasi Dokumen" styleClass="page-title"/>
+                    <Label text="Periksa dokumen calon mahasiswa lalu tandai Valid atau Tolak." styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="card" prefWidth="470">
+                        <HBox alignment="CENTER_LEFT"><Label text="Antrian Verifikasi" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><CheckBox fx:id="chkSemua" text="Tampilkan semua"/></HBox>
+                        <TableView fx:id="tblAntrian" prefHeight="540"/>
+                    </VBox>
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox spacing="10" alignment="CENTER_LEFT"><Label fx:id="lblNama" styleClass="section-title"/><HBox fx:id="statusHolder"/></HBox>
+                        <Label fx:id="lblInfo" styleClass="muted"/>
+                        <TableView fx:id="tblDokumen" prefHeight="380"/>
+                        <HBox spacing="10">
+                            <Button text="Buka File" onAction="#bukaFile" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Tolak" onAction="#tolak" styleClass="btn-danger"/>
+                            <Button text="Valid" onAction="#valid" styleClass="btn-success"/>
+                            <Button text="Validasi Semua" onAction="#validSemua" styleClass="btn-primary"/>
+                        </HBox>
+                        <Label text="Status pendaftaran diperbarui otomatis: semua dokumen wajib valid → Terverifikasi; ada yang ditolak → Perlu Perbaikan." styleClass="hint" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

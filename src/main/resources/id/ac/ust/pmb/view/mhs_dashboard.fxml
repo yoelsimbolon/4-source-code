@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.MhsDashboardController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Dashboard Calon Mahasiswa" styleClass="page-title"/>
+                    <Label text="Ringkasan aktivitas pendaftaran Anda." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label fx:id="lblSapaan" styleClass="section-title"/>
+                        <HBox fx:id="statusHolder"/>
+                    </HBox>
+                    <Label fx:id="lblNoDaftar" styleClass="muted"/>
+                    <VBox fx:id="boxCatatan"/>
+                </VBox>
+                <HBox fx:id="statBox" spacing="16"/>
+                <HBox spacing="16">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <Label text="Kelengkapan Pendaftaran" styleClass="section-title"/>
+                        <VBox fx:id="boxChecklist" spacing="8"/>
+                        <HBox spacing="10">
+                            <Button text="Isi Formulir" onAction="#keFormulir" styleClass="btn-secondary"/>
+                            <Button text="Pilih Prodi" onAction="#keProdi" styleClass="btn-secondary"/>
+                            <Button text="Upload Dokumen" onAction="#keUpload" styleClass="btn-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnAjukan" text="Ajukan Pendaftaran" onAction="#ajukan" styleClass="btn-accent"/>
+                        </HBox>
+                    </VBox>
+                    <VBox styleClass="card" prefWidth="340">
+                        <Label text="Pengumuman Terbaru" styleClass="section-title"/>
+                        <VBox fx:id="boxPengumuman" spacing="12"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

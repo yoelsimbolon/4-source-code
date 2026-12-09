@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.UploadController">
+    <left><fx:include source="sidebar_mhs.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Upload Dokumen" styleClass="page-title"/>
+                    <Label text="Unggah dokumen persyaratan (PDF/JPG/PNG, maks. 2 MB)." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox fx:id="boxDokumen" spacing="10"/>
+                <HBox alignment="CENTER_RIGHT"><Button fx:id="btnAjukan" text="Ajukan Pendaftaran" onAction="#ajukan" styleClass="btn-accent"/></HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

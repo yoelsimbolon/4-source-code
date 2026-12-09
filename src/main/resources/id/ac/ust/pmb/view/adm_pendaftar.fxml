@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.DataPendaftarController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Data Pendaftar" styleClass="page-title"/>
+                    <Label text="Daftar seluruh calon mahasiswa. Klik dua kali untuk melihat detail." styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtCari" promptText="Cari nama / no. pendaftaran / sekolah" prefWidth="340"/>
+                        <ComboBox fx:id="cbStatus" prefWidth="200"/>
+                        <Label fx:id="lblJumlah" styleClass="muted"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Muat Ulang" onAction="#refresh" styleClass="btn-secondary"/>
+                        <Button text="Detail" onAction="#detail" styleClass="btn-primary"/>
+                        <Button text="Hapus" onAction="#hapus" styleClass="btn-danger"/>
+                    </HBox>
+                    <TableView fx:id="tbl" prefHeight="560"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

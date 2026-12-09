@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="id.ac.ust.pmb.controller.SeleksiAdminController">
+    <left><fx:include source="sidebar_adm.fxml"/></left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="content">
+                <VBox spacing="4">
+                    <Label text="Pengelolaan Seleksi" styleClass="page-title"/>
+                    <Label text="Input nilai, hitung nilai akhir sesuai jalur, lalu umumkan hasil." styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT"><Label text="Peserta Seleksi (terverifikasi)" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Button text="Publikasikan Semua" onAction="#publikasikanSemua" styleClass="btn-accent"/></HBox>
+                        <TableView fx:id="tbl" prefHeight="540"/>
+                    </VBox>
+                    <VBox fx:id="form" styleClass="card" prefWidth="360">
+                        <Label text="Input Nilai" styleClass="section-title"/>
+                        <Label fx:id="lblNama" styleClass="bold" wrapText="true"/>
+                        <Label fx:id="lblJalur" styleClass="muted"/>
+                        <Label fx:id="lblRumus" styleClass="alert-box" wrapText="true" maxWidth="Infinity"/>
+                        <Label text="Nilai Tes Tertulis (0-100)" styleClass="form-label"/><TextField fx:id="txtTes"/>
+                        <Label text="Nilai Rata-rata Rapor (0-100)" styleClass="form-label"/><TextField fx:id="txtRapor"/>
+                        <Label text="Nilai Wawancara (0-100)" styleClass="form-label"/><TextField fx:id="txtWawancara"/>
+                        <Label fx:id="lblHasil" styleClass="bold" wrapText="true"/>
+                        <HBox spacing="10">
+                            <Button text="Hitung &amp; Simpan" onAction="#simpanNilai" styleClass="btn-primary"/>
+                            <Button text="Publikasikan" onAction="#publikasikan" styleClass="btn-success"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
